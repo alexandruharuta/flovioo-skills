@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flovioo Research"
+  short_description: "Inspect app flows and website screenshots"
+  default_prompt: "Use $flovioo-research to compare the first two Strava onboarding screens and link both references."

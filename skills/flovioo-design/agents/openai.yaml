@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flovioo Design"
+  short_description: "Design and build original apps and websites"
+  default_prompt: "Use $flovioo-design to build a mobile reading dashboard that makes it easy to pick up where I left off."
