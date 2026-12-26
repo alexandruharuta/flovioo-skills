@@ -1,87 +1,71 @@
-# Flovioo Skills
+# Flovioo for AI
 
-Give your coding agent real screens to study before it designs your next app or website. [Flovioo](https://flovioo.alexandruharuta-18.workers.dev/) brings together mobile flows, web and desktop apps, and websites captured at desktop and mobile sizes.
+[Explore the library](https://flovioo.alexandruharuta-18.workers.dev/) · [Connect an assistant](#connect-an-assistant) · [Add project skills](#add-project-skills)
 
-## Install
+**How does a product become a landing page?** Ask your assistant to open the same product in two contexts. Here’s one comparison you can run with Flovioo.
 
-Run this from your project folder. Choose the skills and agents you want when prompted.
-
-```sh
-npx skills@latest add alexandruharuta/flovioo-skills
-```
-
-Then open a new agent session in the project. With Node.js and network access, you can start looking up screenshots right away.
-
-**Codex only, with both skills selected**
-
-```sh
-npx skills@latest add alexandruharuta/flovioo-skills -a codex -y
-```
-
-**Claude Code and Cursor**
-
-```sh
-npx skills@latest add alexandruharuta/flovioo-skills -a claude-code -a cursor -y
-```
-
-**All your projects**
-
-```sh
-npx skills@latest add alexandruharuta/flovioo-skills -g
-```
-
-The [skills CLI](https://github.com/vercel-labs/skills) uses Git and a recent version of Node.js. If several agents share a skills directory, a skill installed there can be visible to each of them.
-
-## Pick a skill
-
-| Skill | What it does |
+| Inside Linear | On Linear’s website |
 | --- | --- |
-| [Flovioo Research](skills/flovioo-research/SKILL.md) | Finds real interfaces, opens the images and links directly to the screens behind its recommendations. |
-| [Flovioo Design](skills/flovioo-design/SKILL.md) | Turns a brief or references into an original interface, then checks the main interaction and edge cases. Works independently of the library. |
+| [![A workspace with three columns of issues](https://flovioo.alexandruharuta-18.workers.dev/platform-media/web/linear/live-main-thumb.webp)](https://flovioo.alexandruharuta-18.workers.dev/web-apps/linear#screen=live-main) | [![A headline above a close crop of the product](https://flovioo.alexandruharuta-18.workers.dev/sites-media/linear/hero.webp)](https://flovioo.alexandruharuta-18.workers.dev/sites/linear/hero) |
+| A working board groups tasks by stage. | The opening view gives a single project the spotlight. |
 
-To install just one, choose the corresponding command.
+> Use Flovioo to inspect Linear’s board and website hero. What did the website leave out? Design an original hero for a film planner where I can move one scene from rehearsal to filming. Link the screens behind your decisions.
 
-```sh
-npx skills@latest add alexandruharuta/flovioo-skills --skill flovioo-research
+## Connect an assistant
+
+Flovioo MCP gives your assistant read-only access to screenshots, website sections and step-by-step flows. Pick your workspace below. You can use the connector on its own.
+
+### Claude on the web or desktop
+
+1. Open [Claude’s connectors](https://claude.ai/customize/connectors) and choose **+ Add → Add custom connector**.
+2. Paste the address below and select **Continue**.
+3. Confirm the name **Flovioo** and choose **No sign-in**. Click **Add** and enable Flovioo in a new chat.
+
+```text
+https://flovioo.alexandruharuta-18.workers.dev/mcp
 ```
 
+A workspace owner may need to enable custom connectors for a team. See [Claude’s connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
+
+### Claude Code
+
+Run this in the project where you want the connection.
+
 ```sh
-npx skills@latest add alexandruharuta/flovioo-skills --skill flovioo-design
+claude mcp add --transport http flovioo https://flovioo.alexandruharuta-18.workers.dev/mcp
 ```
 
-## Try it
+Check the connection with `claude mcp get flovioo`. In a new session, open `/mcp` to see available tools. [Claude Code configuration](https://code.claude.com/docs/en/mcp)
 
-**Understand a flow**
-
-> Use Flovioo to inspect the first two screens of Strava onboarding. What can I do before the permission prompt appears? Link both screens and recommend when a hiking app should ask for notifications.
-
-Check the result against the [welcome screen](https://flovioo.alexandruharuta-18.workers.dev/apps/strava#screen=s10) and [notification request](https://flovioo.alexandruharuta-18.workers.dev/apps/strava#screen=s01).
-
-**Design an app**
-
-> Use Flovioo to compare how fitness apps show weekly progress. Build a reading tracker in this project with a useful first day, a halfway state and a one-tap way to resume my book.
-
-**Build a responsive website**
-
-> Study Linear’s project board and compare the desktop and mobile versions of its website hero. Design an original landing page for a film production planner. Let me move a scene from rehearsal to filming in the hero.
-
-## How lookup works
-
-Flovioo Research uses native Flovioo MCP tools when connected. Otherwise the [included helper](skills/flovioo-research/scripts/lookup.mjs) calls the same read-only endpoint with Node.js 18 or newer. It sends the lookup arguments to Flovioo and writes image previews to a temporary folder. Use public keywords and keep confidential details out of searches. Your agent needs permission to reach Flovioo and an image viewer to inspect previews.
-
-Installing the skills leaves your MCP configuration unchanged. For direct tool access in Codex, you can optionally register the server and start a new session.
+### Codex
 
 ```sh
 codex mcp add flovioo --url https://flovioo.alexandruharuta-18.workers.dev/mcp
 ```
 
-For other clients choose Streamable HTTP and use the same URL. The public library currently requires no API key.
+Start a new session and check `/mcp`. If you prefer the desktop settings, choose **MCP servers → Add server → Streamable HTTP** and enter the same address. [Codex configuration](https://developers.openai.com/codex/mcp/)
 
-<details>
-<summary>Manual installation and updates</summary>
+### Other MCP clients
 
-Download the [repository ZIP](https://github.com/alexandruharuta/flovioo-skills/archive/refs/heads/main.zip) and extract it. Copy the complete folders you want from `skills/` into your project's `.agents/skills/` for Codex or Cursor, or `.claude/skills/` for Claude Code. Keep the `scripts` folder inside `flovioo-research`.
+Use the server address above with Streamable HTTP. The public catalog needs no API key. Use short, public search terms and keep confidential project details out of queries.
 
-For CLI installations, run `npx skills@latest list` to check installed skills. To refresh just Flovioo, repeat your original install command. Reopen the agent session after changing skills.
+## Add project skills
 
-</details>
+For Codex, Claude Code, Cursor and other compatible coding agents, run the following in your project folder. Choose the agents and workflows to install, then open a fresh session.
+
+```sh
+npx skills@latest add alexandruharuta/flovioo-skills
+```
+
+| Workflow | What to ask |
+| --- | --- |
+| [Research](skills/flovioo-research/SKILL.md) | “Compare Strava’s first two screens. What does the permission prompt obscure? Link both captures.” |
+| [Design](skills/flovioo-design/SKILL.md) | “Adapt the idea of weekly fitness progress to a reading tracker. Show the first day, a week in progress and how I return to my book.” |
+
+Use a recent Node.js release and Git. The [skills CLI](https://github.com/vercel-labs/skills) accepts `-a codex`, `-a claude-code` or `-a cursor` to target one agent. Add `-g` to make your selection available across projects.
+
+Installing skills leaves your MCP settings unchanged. Research uses a connected Flovioo server first. With permission to use Node and the network, its [lookup helper](skills/flovioo-research/scripts/lookup.mjs) can also query the same public catalog directly. It sends only the supplied tool arguments and stores previews in a temporary folder. Design can work entirely from your brief.
+
+## Check your first result
+
+Ask the assistant to inspect and link both Strava screens in the Research example. Compare its answer with the [welcome screen](https://flovioo.alexandruharuta-18.workers.dev/apps/strava#screen=s10) and the [permission prompt](https://flovioo.alexandruharuta-18.workers.dev/apps/strava#screen=s01). If it can list titles but misses visual details, check that it called `get_screens` and can view images.
