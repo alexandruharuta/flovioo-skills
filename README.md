@@ -59,7 +59,7 @@ npx skills@latest add alexandruharuta/flovioo-skills
 
 | Workflow | What to ask |
 | --- | --- |
-| [Research](skills/flovioo-research/SKILL.md) | “Compare Strava’s first two screens. What does the permission prompt obscure? Link both captures.” |
+| [Research](skills/flovioo-research/SKILL.md) | “Compare Strava’s welcome and sign-up screens. How do they guide a new user? Link both captures.” |
 | [Design](skills/flovioo-design/SKILL.md) | “Adapt the idea of weekly fitness progress to a reading tracker. Show the first day, a week in progress and how I return to my book.” |
 
 Use a recent Node.js release and Git. The [skills CLI](https://github.com/vercel-labs/skills) accepts `-a codex`, `-a claude-code` or `-a cursor` to target one agent. Add `-g` to make your selection available across projects.
@@ -68,4 +68,4 @@ Installing skills leaves your MCP settings unchanged. Research uses a connected 
 
 ## Check your first result
 
-Ask the assistant to inspect and link both Strava screens in the Research example. Compare its answer with the [welcome screen](https://flovioo.alexandruharuta-18.workers.dev/apps/strava#screen=s10) and the [permission prompt](https://flovioo.alexandruharuta-18.workers.dev/apps/strava#screen=s01). If it can list titles but misses visual details, check that it called `get_screens` and can view images.
+Ask the assistant to inspect and link both Strava screens in the Research example. Compare its answer with the [welcome screen](https://flovioo.alexandruharuta-18.workers.dev/apps/strava#screen=s10) and the [sign-up screen](https://flovioo.alexandruharuta-18.workers.dev/apps/strava#screen=s11). If it can list titles but misses visual details, check that it called `get_screens` and can view images.
